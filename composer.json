@@ -20,8 +20,8 @@
         "guzzlehttp/guzzle": "^7.0.1",
         "illuminate/database": "^10.0 || ^11.0",
         "illuminate/http": "^10.0 || ^11.0",
-        "illuminate/support": "^10.0 || ^11.0",
-        "nesbot/carbon": "^2.31",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0",
+        "nesbot/carbon": "^2.31 || ^3.0",
         "spatie/laravel-translatable": "^6.0"
     },
     "require-dev": {
