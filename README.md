@@ -174,6 +174,67 @@ Person::trending(20);
 Person::findOrFail(6384)->profile();
 ```
 
+#### TV Series
+
+The TV series model follows the same patterns as movies with TV-specific features and endpoints.
+
+```php
+use Astrotomic\Tmdb\Models\TvSeries;
+
+TvSeries::find(603);
+TvSeries::findMany([603, 1399]);
+TvSeries::findOrFail(603);
+```
+
+You can also load TV series with additional relations and they will be queried from the API.
+
+```php
+use Astrotomic\Tmdb\Models\TvSeries;
+
+TvSeries::with('genres')->find(603);
+TvSeries::with('credits')->find(603);
+TvSeries::with('cast')->find(603);
+TvSeries::with('crew')->find(603);
+```
+
+TV series have similar discovery methods that perform HTTP calls every time:
+
+```php
+use Astrotomic\Tmdb\Models\TvSeries;
+
+TvSeries::popular(20);
+TvSeries::topRated(20);
+TvSeries::trending(20);
+
+TvSeries::findOrFail(603)->recommendations(20);
+TvSeries::findOrFail(603)->similars(20);
+```
+
+TV series have unique features compared to movies:
+
+```php
+use Astrotomic\Tmdb\Models\TvSeries;
+
+$series = TvSeries::findOrFail(603);
+
+// Get average episode runtime as CarbonInterval
+$runtime = $series->runtime(); // Based on episode_run_time array
+
+// TV-specific attributes
+$series->number_of_seasons;     // Total seasons
+$series->number_of_episodes;    // Total episodes
+$series->first_air_date;        // Original air date
+$series->last_air_date;         // Most recent episode
+$series->in_production;         // Still being produced
+$series->episode_run_time;      // Array of episode lengths
+$series->status;                // "Ended", "Returning Series", etc.
+$series->type;                  // "Scripted", "Reality", etc.
+
+// Image helpers work the same
+$series->poster();
+$series->backdrop();
+```
+
 ### Images
 
 There are some helper classes to generate image URLs for you with correct aspect-ratio.
@@ -197,8 +258,14 @@ These aren't the primary usage API but in case you need them, feel free to use.
 
 ```php
 use Astrotomic\Tmdb\Requests\Movie\Details;
+use Astrotomic\Tmdb\Requests\TvSeries\Details as TvDetails;
 
+// Movie requests
 Details::request(335983)->send()->json();
+
+// TV series requests
+TvDetails::request(603)->send()->json();
+TvDetails::request(603)->append(TvDetails::APPEND_CREDITS)->send()->json();
 ```
 
 ## Changelog

@@ -8,6 +8,7 @@ use Astrotomic\Tmdb\Models\Movie;
 use Astrotomic\Tmdb\Models\MovieGenre;
 use Astrotomic\Tmdb\Models\Person;
 use Astrotomic\Tmdb\Models\TvGenre;
+use Astrotomic\Tmdb\Models\TvSeries;
 use Astrotomic\Tmdb\Models\WatchProvider;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
@@ -30,6 +31,7 @@ class TmdbServiceProvider extends ServiceProvider
                 MovieGenre::class,
                 Person::class,
                 TvGenre::class,
+                TvSeries::class,
                 WatchProvider::class,
             ])
                 ->keyBy(
